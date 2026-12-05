@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Germany - Frankfurt (Stealth)",
+    "flag": "🇩🇪",
+    "protocol": "VLESS + REALITY",
+    "link": "vless://00000000-0000-0000-0000-000000000000@127.0.0.1:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.google.com&fp=chrome&pbk=REPLACE_WITH_PUBLIC_KEY&sid=1234&type=tcp#iGhost-DE"
+  },
+  {
+    "name": "Netherlands - Amsterdam",
+    "flag": "🇳🇱",
+    "protocol": "VLESS + REALITY",
+    "link": "vless://00000000-0000-0000-0000-000000000000@127.0.0.1:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=REPLACE_WITH_PUBLIC_KEY&sid=1234&type=tcp#iGhost-NL"
+  }
+]
