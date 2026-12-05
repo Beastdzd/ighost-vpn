@@ -80,9 +80,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen>
     with SingleTickerProviderStateMixin {
-  // استبدل USERNAME باسم حسابك على GitHub
   static const String _remoteServersUrl =
-      'https://raw.githubusercontent.com/USERNAME/ighost-vpn/main/servers.json';
+      'https://raw.githubusercontent.com/Beastdzd/ighost-vpn/main/servers.json';
 
   final ValueNotifier<V2RayStatus> _v2rayStatus =
       ValueNotifier<V2RayStatus>(V2RayStatus());
@@ -157,7 +156,6 @@ class _HomeScreenState extends State<HomeScreen>
         final fetched = data.map((e) => ServerNode.fromJson(e)).toList();
         if (fetched.isNotEmpty) {
           setState(() {
-            // الاحتفاظ بالسيرفرات المضافة يدوياً في المقدمة
             final customServers =
                 _servers.where((s) => s.flag == '⚡').toList();
             _servers = [...customServers, ...fetched];
@@ -167,7 +165,6 @@ class _HomeScreenState extends State<HomeScreen>
         }
       }
     } catch (_) {
-      // في حال عدم تعديل الرابط بعد، يستمر التطبيق بالعمل بالسيرفرات المحلية
     } finally {
       if (mounted) setState(() => _isLoadingServers = false);
     }
@@ -447,15 +444,13 @@ class _HomeScreenState extends State<HomeScreen>
       body: ValueListenableBuilder<V2RayStatus>(
         valueListenable: _v2rayStatus,
         builder: (context, status, _) {
-          final isConnected =
-              status.state.toUpperCase() == 'CONNECTED';
+          final isConnected = status.state.toUpperCase() == 'CONNECTED';
 
           return SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
               child: Column(
                 children: [
-                  // شارة الحالة
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
@@ -496,10 +491,7 @@ class _HomeScreenState extends State<HomeScreen>
                       ],
                     ),
                   ),
-
                   const Spacer(),
-
-                  // زر الاتصال الدائري المتوهج باللون الأحمر والأسود
                   GestureDetector(
                     onTap: () => _toggleConnection(isConnected),
                     child: AnimatedBuilder(
@@ -522,8 +514,8 @@ class _HomeScreenState extends State<HomeScreen>
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFE50914)
-                                    .withValues(alpha: isConnected ? 0.55 : 0.25),
+                                color: const Color(0xFFE50914).withValues(
+                                    alpha: isConnected ? 0.55 : 0.25),
                                 blurRadius: 30,
                                 spreadRadius: glowSpread,
                               ),
@@ -555,10 +547,7 @@ class _HomeScreenState extends State<HomeScreen>
                       },
                     ),
                   ),
-
                   const Spacer(),
-
-                  // عداد السرعة والبيانات
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
@@ -589,10 +578,7 @@ class _HomeScreenState extends State<HomeScreen>
                       ],
                     ),
                   ),
-
                   const SizedBox(height: 14),
-
-                  // بطاقة اختيار السيرفر
                   InkWell(
                     onTap: _openServerSheet,
                     borderRadius: BorderRadius.circular(18),
@@ -600,4 +586,12 @@ class _HomeScreenState extends State<HomeScreen>
                       padding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 14,
-     
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF131318),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: const Color(0xFFE50914)),
+                      ),
+                      child: Row(
+                        children: [
+                          Tex
