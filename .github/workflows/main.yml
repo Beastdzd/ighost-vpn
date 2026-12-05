@@ -24,7 +24,7 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Generate Android Platform Files
+      - name: Generate and Configure Android Project
         run: |
           flutter create --platforms=android --org com.ighost --project-name ighost_vpn .
           python3 - << 'EOF'
@@ -34,7 +34,17 @@ jobs:
           if os.path.exists(manifest_path):
               with open(manifest_path, "r") as f:
                   content = f.read()
-              content = re.sub(r'android:label="[^"]+"', 'android:label="iGhost"', content)
+              if 'xmlns:tools=' not in content:
+                  content = content.replace(
+                      'xmlns:android="http://schemas.android.com/apk/res/android"',
+                      'xmlns:android="http://schemas.android.com/apk/res/android"\n    xmlns:tools="http://schemas.android.com/tools"'
+                  )
+              content = re.sub(
+                  r'android:label="[^"]+"',
+                  'android:label="iGhost"\n        tools:replace="android:label"',
+                  content,
+                  count=1
+              )
               if "android.permission.INTERNET" not in content:
                   content = content.replace(
                       "<application",
@@ -47,8 +57,26 @@ jobs:
               if os.path.exists(gradle_path):
                   with open(gradle_path, "r") as f:
                       g = f.read()
-                  g = g.replace("minSdk = flutter.minSdkVersion", "minSdk = 21")
-                  g = g.replace("minSdkVersion flutter.minSdkVersion", "minSdkVersion 21")
+                  g = g.replace("minSdk = flutter.minSdkVersion", "minSdk = 24")
+                  g = g.replace("minSdkVersion flutter.minSdkVersion", "minSdkVersion 24")
+                  if gradle_path.endswith(".kts"):
+                      g = g.replace(
+                          "android {",
+                          "android {\n    packaging {\n        jniLibs {\n            useLegacyPackaging = true\n        }\n    }\n"
+                      )
+                      g = g.replace(
+                          "signingConfig = signingConfigs.getByName(\"debug\")",
+                          "signingConfig = signingConfigs.getByName(\"debug\")\n            isMinifyEnabled = false\n            isShrinkResources = false"
+                      )
+                  else:
+                      g = g.replace(
+                          "android {",
+                          "android {\n    packagingOptions {\n        jniLibs {\n            useLegacyPackaging = true\n        }\n    }\n"
+                      )
+                      g = g.replace(
+                          "signingConfig signingConfigs.debug",
+                          "signingConfig signingConfigs.debug\n            minifyEnabled false\n            shrinkResources false"
+                      )
                   with open(gradle_path, "w") as f:
                       f.write(g)
           EOF
@@ -64,3 +92,4 @@ jobs:
         with:
           name: iGhost-v1.0-APK
           path: build/app/outputs/flutter-apk/app-release.apk
+          
